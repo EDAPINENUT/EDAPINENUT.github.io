@@ -271,11 +271,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="section-content">
     <ul>
       <li>
-        <strong style="white-space: nowrap;"><a href="https://edapinenut.github.io/contrastive_generation_2/">Contrastive Generation II: Reinforcement Learning for Diffusion Models as Signed Pull and Push</a></strong>
+        <strong style="white-space: nowrap;"><a href="https://edapinenut.github.io/contrastive_generation_2/">Contrastive Generation II: Decoupling Diffusion Reinforcement Learning as Signed Pull and Push</a></strong>
         <div class="blog-row" style="display: flex; align-items: flex-start; margin-top: 4px;">
           <div class="blog-text" style="flex: 0 1 60%; max-width: 60%; font-size: 10pt;">
             <span class="grey-hl">[Nov, 2026]</span><br>
-            FlowGRPO, AWM, DiffusionNFT, DiffusionOPSD and ReFL fine-tune a diffusion model with one update: a <em>reward augmentation</em> pulls each prediction toward better rollouts and pushes it away from worse ones, and a <em>self-regression</em> holds it near an anchor. The methods differ only in how the points and weights are built. A CPU-only 2D toy reproduces every figure.<br>
+            FlowGRPO, AWM, DiffusionNFT, DiffusionOPSD and ReFL fine-tune a diffusion model with one update: each prediction is <em>pulled</em> toward better rollouts and <em>pushed</em> away from worse ones. The methods differ in how the points and weights are built. A CPU-only 2D toy reproduces every figure.<br>
             [<a class="tag" href="https://edapinenut.github.io/contrastive_generation_2/">Blog</a>]
             &nbsp;&nbsp;&nbsp; [<a class="tag" href="https://github.com/EDAPINENUT/contrastive_generation_2">Code</a>]
           </div>
@@ -301,11 +301,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ul>
   </div>
   <script>
-    // The thumbnail is as tall as the text beside it (date, summary, links), which takes at most 60% of the row.
+    // Every thumbnail has the same height, that of the tallest text beside one (date, summary, links), which takes
+    // at most 60% of its row.
     function fitBlogThumbs() {
-      document.querySelectorAll(".blog-row").forEach(function (row) {
-        row.querySelector(".blog-thumb img").style.height = row.querySelector(".blog-text").offsetHeight + "px";
-      });
+      var rows = document.querySelectorAll(".blog-row"), h = 0;
+      rows.forEach(function (row) { h = Math.max(h, row.querySelector(".blog-text").offsetHeight); });
+      rows.forEach(function (row) { row.querySelector(".blog-thumb img").style.height = h + "px"; });
     }
     window.addEventListener("load", fitBlogThumbs);
     window.addEventListener("resize", fitBlogThumbs);
